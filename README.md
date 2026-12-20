@@ -5,7 +5,7 @@ CFD simulation to understand the flow properties around the metal droplets durin
 
 **Scope**: single-phase, no boiling, Ts=40/60/80 degree C, D= 1-3 mm , V= 0.1 - 1 m/s
 
-**Parameter**:
+**Parameter**: 
 
 ## Reynolds Number (Re)
 
