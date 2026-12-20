@@ -2,7 +2,9 @@
 CFD simulation to understand the flow properties around the metal droplets during the Underwater welding
 
 **Aim**: Cooling of hot welding droplet in water, which is modeled as a 2D cylinder in crossflow, OpenFOAM, Nusselt number 
+
 **Scope**: single-phase, no boiling, Ts=40/60/80 degree C, D= 1-3 mm , V= 0.1 - 1 m/s
+
 **Parameter**:
 
 ## Reynolds Number (Re)
