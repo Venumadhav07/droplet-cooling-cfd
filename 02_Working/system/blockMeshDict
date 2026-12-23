@@ -64,10 +64,10 @@ vertices
 blocks
 (
     // O-grid: (radial, around, 1)
-    hex (0 4 5 1 20 24 25 21) (20 20 1) simpleGrading (1 1 1) // top
-    hex (1 5 6 2 21 25 26 22) (20 20 1) simpleGrading (1 1 1) // left
-    hex (2 6 7 3 22 26 27 23) (20 20 1) simpleGrading (1 1 1) // bottom
-    hex (3 7 4 0 23 27 24 20) (20 20 1) simpleGrading (1 1 1) // right
+    hex (0 4 5 1 20 24 25 21) (20 20 1) simpleGrading (12 1 1) // top
+    hex (1 5 6 2 21 25 26 22) (20 20 1) simpleGrading (12 1 1) // left
+    hex (2 6 7 3 22 26 27 23) (20 20 1) simpleGrading (12 1 1) // bottom
+    hex (3 7 4 0 23 27 24 20) (20 20 1) simpleGrading (12 1 1) // right
     
     // outer: (x, y, 1)
     hex (7 19 8 4 27 39 28 24) (60 20 1) simpleGrading (1 1 1) 
