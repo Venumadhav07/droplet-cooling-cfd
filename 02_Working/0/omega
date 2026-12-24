@@ -34,7 +34,7 @@ boundaryField
     cylinder
     {
         type            omegaWallFunction;   // placeholder, OpenFOAM calculates the real (much larger)
-        value           37.5;
+        value           uniform 37.5;
     }
 
     top

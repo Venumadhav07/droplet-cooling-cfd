@@ -1,0 +1,6 @@
+log.*
+logs/
+*.foam
+02_Working/[1-9]*/
+02_Working/constant/polyMesh/
+02_Working/postProcessing/

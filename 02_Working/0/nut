@@ -35,7 +35,7 @@ boundaryField
     cylinder
     {
         type            nutLowReWallFunction;   // no turbulent mixing at the wall (y+ ~ 1)
-        value           0;
+        value           uniform 0;
     }
 
     top

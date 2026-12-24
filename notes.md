@@ -1,4 +1,4 @@
-20 Dec
+## 20 Dec 2026 Kick start
 - Worked: OpenFOAM v2406 + pitzDaily, repo + README
 - Blocked: gh CLI login in WSL → used website
 - Fix next week: token login on 24 Dec
@@ -10,3 +10,11 @@
 - Aspect ratio (max 3.3, limit 1000): ...
 - Weakness: no wall refinement, size jump at the square
 - Next: first cell height for y+ = 1
+
+## 24 Dec 2026 - First simpleFoam run (Re = 1000, kOmegaSST, mesh v3)
+- Residuals: fell 3-4 orders, stable after ~1100 iterations, levelled off around 1e-5. Cd check pending.
+- Pressure: flow stagnates at the front, kinetic energy becomes pressure. Max 0.13 m2/s2, theory 0.5*U^2 = 0.125. (Validated)
+- Flow accelerates at the sides, separates, low-pressure wake behind. The pressure difference creates the drag.
+- Limitation: zigzags at the wake edge (probably mesh). Steady solver cannot show vortex shedding -> pimpleFoam next.
+- Errors fixed: patch type symmetryPlane vs slip; missing "uniform" before value.
+- Next: forceCoeffs, Cd compared with literature (~1.0).
