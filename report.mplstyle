@@ -1,0 +1,16 @@
+font.size: 14
+axes.labelsize: 16
+axes.labelweight: bold
+axes.linewidth: 1.5
+axes.grid: True
+grid.alpha: 0.4
+lines.linewidth: 2
+xtick.major.width: 1.5
+ytick.major.width: 1.5
+xtick.labelsize: 14
+ytick.labelsize: 14
+legend.fontsize: 14
+legend.frameon: False
+figure.figsize: 10, 5.5
+savefig.dpi: 300
+savefig.bbox: tight

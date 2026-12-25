@@ -18,3 +18,12 @@
 - Limitation: zigzags at the wake edge (probably mesh). Steady solver cannot show vortex shedding -> pimpleFoam next.
 - Errors fixed: patch type symmetryPlane vs slip; missing "uniform" before value.
 - Next: forceCoeffs, Cd compared with literature (~1.0).
+
+## 25 Dec 2026 - Transient run, Re = 1000 (pimpleFoam)
+- Setup: backward, maxCo 0.8, 0-0.8 s, averaged from 0.5 s
+- Result: f = 53.8 Hz, St = 0.215 (literature 0.21), mean Cd = 1.473
+- Higher than steady (0.90): vortex shedding lowers the pressure behind the cylinder
+- Higher than experiment (about 1.0): 2D, vortices cannot break up in z, so they stay too strong
+- Limits: 2D (Cd too high vs about 1.0), coarse wake mesh
+- Next: mesh v4 (arcs, thinner first cell, finer wake), then temperature
+

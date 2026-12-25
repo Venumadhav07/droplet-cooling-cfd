@@ -4,3 +4,8 @@ logs/
 02_Working/[1-9]*/
 02_Working/constant/polyMesh/
 02_Working/postProcessing/
+transientSimulation/0.[0-9]*/
+transientSimulation/postProcessing/
+log.*
+*.avi
+*.foam

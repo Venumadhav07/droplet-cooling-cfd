@@ -1,0 +1,5 @@
+transientSimulation/0.[0-9]*/
+transientSimulation/postProcessing/
+log.*
+*.avi
+*.foam

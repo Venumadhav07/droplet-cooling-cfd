@@ -1,0 +1,58 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    p
+    {
+        solver          GAMG;
+        tolerance       1e-08;
+        relTol          0.1;
+        smoother        GaussSeidel;
+    }
+
+    "(U|k|epsilon|omega|f|v2)"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-08;
+        relTol          0.1;
+    }
+
+    pFinal                            // Final is the last correction in each timestep
+    {
+        $p;                          // copy everything from  p
+        relTol          0;
+    }
+
+    "(U|k|omega)Final"
+    {
+        $U;
+        relTol          0;    // we need final should be fully converged, but intermediate we set 0.1 which is ten times smaller than the initial
+    }
+
+}
+
+PIMPLE
+{
+    nOuterCorrectors          1;   // U-p loops per time step
+    nCorrectors               2;   // pressure corrections
+    nNonOrthogonalCorrectors  1;   // because our mesh has 43 deg
+}
+
+
+
+// ************************************************************************* //

@@ -1,0 +1,115 @@
+FoamFile
+{
+    version 2.0;
+    format  ascii;
+    class   dictionary;
+    object  blockMeshDict;
+}
+
+scale 0.001;
+
+vertices
+(
+    // back, z = -0.5
+
+    (0.7071 0.7071 -0.5)   // 0
+    (-0.7071 0.7071 -0.5)  // 1
+    (-0.7071 -0.7071 -0.5) //2
+    (0.7071 -0.7071 -0.5)  //3
+    (4 4 -0.5)  //4
+    (-4  4  -0.5) //5
+    (-4  -4  -0.5) //6 
+    (4  -4  -0.5) //7
+    (40  4  -0.5)  //8
+    (40  20  -0.5)  //9
+    (4  20  -0.5)  //10
+    (-4  20  -0.5) //11
+    (-20  20  -0.5) //12
+    (-20  4  -0.5) //13
+    (-20  -4  -0.5) //14
+    (-20  -20  -0.5) //15
+    (-4  -20  -0.5) //16
+    (4  -20  -0.5) //17
+    (40  -20  -0.5) //18
+    (40  -4  -0.5) //19
+
+
+
+// Unit  in mm
+
+    // front, z = 0.5
+
+    (0.7071 0.7071 0.5)    // 20
+    (-0.7071 0.7071 0.5)  // 21
+    (-0.7071 -0.7071 0.5) //22
+    (0.7071 -0.7071 0.5)  //23
+    (4 4 0.5)  //24
+    (-4  4  0.5) //25
+    (-4  -4  0.5) //26 
+    (4  -4  0.5) //27
+    (40  4  0.5)  //28
+    (40  20  0.5)  //29
+    (4  20  0.5)  //30
+    (-4  20  0.5) //31
+    (-20  20  0.5) //32
+    (-20  4  0.5) //33
+    (-20  -4  0.5) //34
+    (-20  -20  0.5) //35
+    (-4  -20  0.5) //36
+    (4  -20  0.5) //37
+    (40  -20  0.5) //38
+    (40  -4  0.5) //39
+);
+
+blocks
+(
+    // O-grid: (radial, around, 1)
+    hex (0 4 5 1 20 24 25 21) (20 20 1) simpleGrading (12 1 1) // top           // IMP= simpleGrading: Last cell size = Grading value × First cell size
+    hex (1 5 6 2 21 25 26 22) (20 20 1) simpleGrading (12 1 1) // left
+    hex (2 6 7 3 22 26 27 23) (20 20 1) simpleGrading (12 1 1) // bottom
+    hex (3 7 4 0 23 27 24 20) (20 20 1) simpleGrading (12 1 1) // right
+    
+    // outer: (x, y, 1)
+    hex (7 19 8 4 27 39 28 24) (60 20 1) simpleGrading (2 1 1) 
+    hex (4 8 9 10 24 28 29 30) (60 20 1) simpleGrading (2 3 1) 
+    hex (5 4 10 11 25 24 30 31) (20 20 1) simpleGrading (1 3 1) 
+    hex (13 5 11 12 33 25 31 32) (20 20 1) simpleGrading (0.333 3 1) 
+    hex (14 6 5 13 34 26 25 33) (20 20 1) simpleGrading (0.333 1 1) 
+    hex (15 16 6 14 35 36 26 34) (20 20 1) simpleGrading (0.333 0.333 1) 
+    hex (16 17 7 6 36 37 27 26) (20 20 1) simpleGrading (1 0.333 1) 
+    hex (17 18 19 7 37 38 39 27) (60 20 1) simpleGrading (2 0.333 1) 
+
+    
+);
+
+edges
+(
+    // arc start end (point on the curve(take the middle anlge  x=R cos* y=R sin*))
+    arc 0 1 (0 1 -0.5)
+    arc 20 21 (0 1 0.5)
+
+    arc 1 2 (-1 0 -0.5)
+    arc 21 22 (-1 0 0.5)
+
+    arc 2 3 (0 -1 -0.5)
+    arc 22 23 (0 -1 0.5)
+
+    arc 3 0 (1 0 -0.5)
+    arc 23 20 (1 0 0.5)
+
+);
+
+defaultPatch
+{
+    name frontAndBack;
+    type empty;
+}
+
+boundary
+(
+    inlet    { type patch; faces ( (12 13 33 32) (13 14 34 33) (14 15 35 34)); }  // 3 faces
+    outlet   { type patch; faces ( (9 8 28 29) (8 19 39 28) (19 18 38 39) ); }    // 3 faces
+    top      { type patch; faces ( (12 11 31 32) (11 10 30 31) (10 9 29 30) ); }   // 3 faces
+    bottom   { type patch; faces ( (16 15 35 36) (17 16 36 37) (18 17 37 38) ); }  // 3 faces
+    cylinder { type wall; faces ( (0 1 21 20) (1 2 22 21) (2 3 23 22) (3 0 20 23) ); }     // 4 faces
+);

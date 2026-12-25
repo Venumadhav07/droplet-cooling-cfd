@@ -1,0 +1,51 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     pimpleFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         0.4;
+deltaT          1e-5;
+writeControl    adjustableRunTime;   //chooses deltaT to keep the Co 0.8 together with maxCo = 0.8
+writeInterval   0.002;                // T/10   we get 10 pictures per swing here calculated T= 0.01904; f=52.4 Hz; endTime=0.3809
+purgeWrite      0;
+adjustTimeStep  yes;
+maxCo           0.8;
+
+functions
+{
+    forceCoeffs1
+    {
+        type            forceCoeffs;
+        libs            (forces);
+        writeControl    timeStep;
+        writeInterval   1;
+        patches         (cylinder);
+        rho             rhoInf;
+        rhoInf          1;
+        CofR            (0 0 0);
+        liftDir         (0 1 0);
+        dragDir         (1 0 0);
+        pitchAxis       (0 0 1);
+        magUInf         0.5;     // flow speed, m/s
+        lRef            0.002;     // cylinder diameter, m
+        Aref            2e-6;     // diameter x mesh thickness in z, m2
+    }
+}
+
+
+// ************************************************************************* //
