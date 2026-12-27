@@ -29,6 +29,7 @@ divSchemes
     default         none;
 
     div(phi,U)      Gauss linearUpwind grad(U);  // bounded is a helper for steady runs, where the mass balance isn't perfect until the end. In pimpleFoam, mass is balanced in every time step, so we don't need it.
+    div(phi,T)      Gauss limitedLinear 1;  // For temperature, stays between 20 and 60 °C= linearUpwind overshoot a little where the temperature changes sharply( 19, 61)
 
     turbulence      Gauss limitedLinear 1;
     div(phi,k)      $turbulence;

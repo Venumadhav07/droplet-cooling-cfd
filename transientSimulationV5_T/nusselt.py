@@ -14,11 +14,11 @@ Nu_CB = 37        # Churchill-Bernstein
 print("Mean Nu =", Nu_mean)
 print("Difference to C-B in % =", (Nu_mean-Nu_CB)/Nu_CB *100 )
 
-plt.plot(t, Nu, color="black", label="Simulation V4")
+plt.plot(t, Nu, color="black", label="Simulation V5")
 plt.axhline(Nu_CB, ls="--", color="tab:red", label="Churchill-Bernstein, about 37")
 plt.xlabel("Time (s)")
 plt.ylabel("Nusselt number Nu (-)")
 plt.ylim(0, 80)
 plt.legend()
 plt.tight_layout()
-plt.savefig("Nu_V4.png", dpi=300)
+plt.savefig("Nu_V5.png", dpi=300)
