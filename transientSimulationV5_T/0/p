@@ -1,0 +1,56 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    inlet
+    {
+        type            zeroGradient;  // velocity is fixed here, so pressure adjusts itself 
+    }
+
+    outlet
+    {
+        type            fixedValue;    // when pressure is fixed velocity is free here
+        value           uniform 0;
+    }
+
+    cylinder
+    {
+        type            zeroGradient;
+    }
+
+    top
+    {
+        type            slip;          // (Gleitbedingung): Das Fluid kann an der Grenze entlanggleiten, sie aber nicht durchströmen.
+    }
+
+    bottom
+    {
+        type            slip;
+    }
+
+    frontAndBack
+    {
+        type            empty;      //weil es 2D case ist
+    }
+}
+
+
+// ************************************************************************* //
