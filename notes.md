@@ -27,3 +27,15 @@
 - Limits: 2D (Cd too high vs about 1.0), coarse wake mesh
 - Next: mesh v4 (arcs, thinner first cell, finer wake), then temperature
 
+## 26 Dec 2026 - Mesh study
+- Meshes: coarse 9356, medium (V4) 20800, fine (V5) 46800 cells
+- V4: St = 0.231, mean Cd = 1.441. V5: St = 0.233, mean Cd = 1.442
+- V4 to V5: St changes by 0.7 %, Cd by 0.1 %
+- Decision: continue with V4. The results hardly change, and it saves computing time
+
+## 27 Dec 2026 - Temperature and Nu
+- Water at the inlet 20 °C, cylinder surface 60 °C (fixed)
+- Nu = 43.98 (V4) and 43.36 (V5), only 1.4 % apart, so V4 is also fine enough for Nu
+- Churchill-Bernstein: 37.4, so V4 is 17.6 % and V5 15.9 % higher
+- Probable reason: 2D model. Vortices cannot break up in z, stay too strong and bring more cool water to the back, so more heat leaves
+- The formula itself is only accurate to about 20 %
