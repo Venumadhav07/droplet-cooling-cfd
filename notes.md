@@ -93,3 +93,25 @@ When the velocity increases, the thermal layer becomes thinner, so we need a fin
 **Why V4 is enough:** At a lower speed 0.25 m/s the thermal layer is thicker, so the V4 mesh can resolve it (y+ max 0.73). At 0.5 m/s, V4 and V5 differed by only 1.4 %. Nu is 11.4 % above Churchill-Bernstein, which is within its uncertainty of about 20 %.
 
 **Why half the speed does not double the time:** When the speed doubles, the heat transfer coefficient h increases by only about 50 %, not 100 %. The cooling time depends on 1/h, so at half the speed it is about 1.5 times longer, not 2 times.
+
+
+## All simulations at a glance
+
+Cylinder D = 2 mm, 2D, k-omega SST, water 20 °C, surface 60 °C, turbulence intensity 1 %
+
+| Date | Case | U [m/s] | Re | Mesh | k | omega | y+ max | Cd | f [Hz] | St | Nu | vs C-B | h [W/(m²K)] | Bi | 60 to 25 °C |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 24 Dec | 02_Working (steady) | 0.5 | 1000 | v3 | 3.75e-5 | 37.5 | 3.01 | 0.900 | - | - | - | - | - | - | - |
+| 25 Dec | transientSimulation | 0.5 | 1000 | v3 | 3.75e-5 | 37.5 | - | 1.473 | 53.8 | 0.215 | - | - | - | - | - |
+| 26 Dec | transientSimulationCoarse | 0.5 | 1000 | coarse | 3.75e-5 | 37.5 | - | 1.446 | 56.8 | 0.227 | - | - | - | - | - |
+| 26 Dec | transientSimulationV4 | 0.5 | 1000 | V4 | 3.75e-5 | 37.5 | 1.26 | 1.441 | 57.8 | 0.231 | - | - | - | - | - |
+| 26 Dec | transientSimulationV5 | 0.5 | 1000 | V5 | 3.75e-5 | 37.5 | 0.84 | 1.442 | 58.2 | 0.233 | - | - | - | - | - |
+| 27 Dec | **transientSimulationV4_T** | 0.5 | 1000 | V4 | 3.75e-5 | 37.5 | 1.26 | 1.441 | 57.8 | 0.231 | 43.98 | +17.6 % | 13,194 | 0.147 | **0.29 s** |
+| 27 Dec | transientSimulationV5_T | 0.5 | 1000 | V5 | 3.75e-5 | 37.5 | 0.84 | 1.442 | 58.2 | 0.233 | 43.36 | +15.9 % | 13,008 | 0.145 | 0.29 s |
+| 29 Dec | transientSimulationV4_T_U1 | 1.0 | 2000 | V4 | 1.5e-4 | 150 | 2.18 | 1.522 | 119.3 | 0.239 | 67.69 | +26.8 % | 20,304 | 0.23 | 0.19 s |
+| 29 Dec | **transientSimulationV5_T_U1** | 1.0 | 2000 | V5 | 1.5e-4 | 150 | 1.39 | 1.518 | 120.2 | 0.240 | 65.11 | +22.0 % | 19,533 | 0.22 | **0.20 s** |
+| 29 Dec | **transientSimulationV4_T_U025** | 0.25 | 500 | V4 | 9.375e-6 | 9.375 | 0.73 | 1.403 | 27.9 | 0.223 | 29.30 | +11.4 % | 8,790 | 0.098 | **0.44 s** |
+
+**Bold** = final value for this speed. "-" = not calculated or not checked. C-B = Churchill-Bernstein.
+Cells: v3 = 7,200, coarse = 9,356, V4 = 20,800, V5 = 46,800.
+V5 was not run at 0.25 m/s.
