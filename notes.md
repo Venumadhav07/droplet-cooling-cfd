@@ -63,4 +63,6 @@
 - h is assumed constant while the metal cools.
 - Faster water gives a bigger Bi, so this method gets less accurate at higher speed.
 
-**Prediction for 1 m/s:** about 0.20 s, because ...
+**Prediction for 1 m/s:** about 0.20 s, because h grows only with about Re^0.5, so the time is not halved.
+Result at 1 m/s: Nu 67.7, h 20,304, tau 0.091 s, cooling time 0.19 s, Bi 0.23.
+Limits: Nu is 26.8 % above Churchill-Bernstein, y+ still to be checked.

@@ -19,3 +19,4 @@ transientSimulation*/log*
 transientSimulation*/VTK/
 *Zone.Identifier
 *.avi
+__pycache__/
