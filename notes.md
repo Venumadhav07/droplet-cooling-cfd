@@ -66,3 +66,21 @@
 **Prediction for 1 m/s:** about 0.20 s, because h grows only with about Re^0.5, so the time is not halved.
 Result at 1 m/s: Nu 67.7, h 20,304, tau 0.091 s, cooling time 0.19 s, Bi 0.23.
 Limits: Nu is 26.8 % above Churchill-Bernstein, y+ still to be checked.
+
+
+## 29 Dec 2026 - 1 m/s, 0.5 m/s and mesh check
+
+| Speed | Re | Mesh | Nu | vs C-B | Bi | 60 to 25 °C |
+|---|---|---|---|---|---|---|
+| 0.5 m/s | 1000 | V4 | 43.98 | +17.6 % | 0.147 | 0.29 s |
+| 1.0 m/s | 2000 | V5 | 65.11 | +22.0 % | 0.22 | 0.20 s |
+
+The hot cylinder needs 0.29 s to cool from 60 °C to 25 °C at 0.5 m/s. At double the speed it needs 0.20 s, so the time is not halved.
+
+| Speed | y+ max V4 | y+ max V5 | Nu V4 | Nu V5 | Difference |
+|---|---|---|---|---|---|
+| 0.5 m/s | 1.26 | 0.84 | 43.98 | 43.36 | 1.4 % |
+| 1.0 m/s | 2.18 | 1.39 | 67.69 | 65.11 | 4.0 % |
+
+When the velocity increases, the thermal layer becomes thinner, so we need a finer first cell. At 1 m/s we use V5, because V4 overpredicts Nu by 4 %.
+
