@@ -39,3 +39,28 @@
 - Churchill-Bernstein: 37.4, so V4 is 17.6 % and V5 15.9 % higher
 - Probable reason: 2D model. Vortices cannot break up in z, stay too strong and bring more cool water to the back, so more heat leaves
 - The formula itself is only accurate to about 20 %
+
+## 28 Dec 2026 -  Grund for hohe Nu
+"Our Nusselt number is 16 to 18 percent higher than Churchill-Bernstein, which is within the formula's uncertainty of about 20 percent. The rest is probably due to the 2D model: the vortices cannot break up in the z direction, so they stay too strong and bring more cool water to the back of the cylinder.Hence more heat is removed"
+
+## 28-29 Dec 2026 - Cooling time
+
+**Question:** How long does a 2 mm steel cylinder need to cool from 60 °C to 25 °C in water at 20 °C and 0.5 m/s?
+
+**Path:** Nu -> h -> Bi -> tau -> cooling curve(works with the temperature difference)
+
+- h = Nu * k_water / D = 13,194 W/(m²K)
+- Bi = h * Lc / k_metal = 0.147, with Lc = D/4
+  Bi tells us if the temperature inside the metal is almost the same everywhere or not.
+- tau = rho * V * cp / (h * As) = 0.14 s (heat stored / heat taken away)
+- T(t) = 20 + 40 * exp(-t / 0.14)
+
+**Result:** 60 °C to 25 °C in 0.29 s. After 0.1 s, about 51 % of the heat is removed.
+
+**Limits:**
+- Bi is slightly above the 0.1 rule of thumb, so 0.29 s is a first estimate, probably a few percent too short.
+- An exact result needs transient conduction inside the metal.
+- h is assumed constant while the metal cools.
+- Faster water gives a bigger Bi, so this method gets less accurate at higher speed.
+
+**Prediction for 1 m/s:** about 0.20 s, because ...
