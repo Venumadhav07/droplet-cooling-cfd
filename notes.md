@@ -84,3 +84,12 @@ The hot cylinder needs 0.29 s to cool from 60 °C to 25 °C at 0.5 m/s. At doubl
 
 When the velocity increases, the thermal layer becomes thinner, so we need a finer first cell. At 1 m/s we use V5, because V4 overpredicts Nu by 4 %.
 
+## 29 Dec 2026 - 0.25 m/s
+
+| Speed | Re | Mesh | y+ max | Nu | vs C-B | Bi | 60 to 25 °C |
+|---|---|---|---|---|---|---|---|
+| 0.25 m/s | 500 | V4 | 0.73 | 29.30 | +11.4 % | 0.098 | 0.44 s |
+
+**Why V4 is enough:** At a lower speed 0.25 m/s the thermal layer is thicker, so the V4 mesh can resolve it (y+ max 0.73). At 0.5 m/s, V4 and V5 differed by only 1.4 %. Nu is 11.4 % above Churchill-Bernstein, which is within its uncertainty of about 20 %.
+
+**Why half the speed does not double the time:** When the speed doubles, the heat transfer coefficient h increases by only about 50 %, not 100 %. The cooling time depends on 1/h, so at half the speed it is about 1.5 times longer, not 2 times.
