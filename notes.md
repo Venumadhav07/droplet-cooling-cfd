@@ -111,7 +111,21 @@ Cylinder D = 2 mm, 2D, k-omega SST, water 20 °C, surface 60 °C, turbulence int
 | 29 Dec | transientSimulationV4_T_U1 | 1.0 | 2000 | V4 | 1.5e-4 | 150 | 2.18 | 1.522 | 119.3 | 0.239 | 67.69 | +26.8 % | 20,304 | 0.23 | 0.19 s |
 | 29 Dec | **transientSimulationV5_T_U1** | 1.0 | 2000 | V5 | 1.5e-4 | 150 | 1.39 | 1.518 | 120.2 | 0.240 | 65.11 | +22.0 % | 19,533 | 0.22 | **0.20 s** |
 | 29 Dec | **transientSimulationV4_T_U025** | 0.25 | 500 | V4 | 9.375e-6 | 9.375 | 0.73 | 1.403 | 27.9 | 0.223 | 29.30 | +11.4 % | 8,790 | 0.098 | **0.44 s** |
+| 30 Dec | **transientSimulationV4_T_U01** | 0.1 | 200 | V4 | 1.5e-6 | 1.5 | - | 1.375 | 9.9 | 0.198 | 17.63 | +5.9 % | 5,288 | 0.059 | **0.73 s** |
 
 **Bold** = final value for this speed. "-" = not calculated or not checked. C-B = Churchill-Bernstein.
 Cells: v3 = 7,200, coarse = 9,356, V4 = 20,800, V5 = 46,800.
 V5 was not run at 0.25 m/s.
+
+## 30 Dec 2026 - 0.1 m/s
+
+| Speed | Re | Mesh | Nu | vs C-B | Bi | 60 to 25 °C |
+|---|---|---|---|---|---|---|
+| 0.1 m/s | 200 | V4 | 17.63 | +5.9 % | 0.059 | 0.73 s |
+
+**Why we average from 3.3 s:** Between 2.5 s and 3.3 s the vortices are still growing. The amplitude of Cl becomes constant only from about 3.3 s. So the run was extended from 4 s to 6 s. The mean Cd changed from 1.363 to 1.375, St stayed at 0.198.
+
+**Prediction and result:** I predicted 0.6 s, the result is 0.73 s. The direction was right, but I underestimated how much h drops: 1.66 times when the speed drops 2.5 times.
+
+**Why the gap to Churchill-Bernstein gets smaller at low Re:** The gap is 5.9 / 11.4 / 17.7 / 22.0 % at Re 200 / 500 / 1000 / 2000. Probably this is because the real flow at Re 200 is almost two-dimensional. At higher Re, real vortices break up into 3D and get weaker. The 2D model cannot show this, so its vortices are too strong and Nu is too high.
+

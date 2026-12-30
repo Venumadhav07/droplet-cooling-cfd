@@ -1,10 +1,17 @@
 import matplotlib.pyplot as plt
 plt.style.use("report.mplstyle")
+import sys
+import numpy as np
+case = sys.argv[1]
 
-# from the simulation
-h  = 13194                # W/(m2 K), from Nu = 43.98   Nu=hD/k
 # steel cylinder
 D   = 0.002               # m
+
+lam = 0.6                                        # W/(m K), thermal conductivity of water
+Nu  = float(np.loadtxt(f"{case}/Nu_mean.txt"))   # saved by nusseltUpdated.py
+h   = Nu*lam/D                                   # W/(m2 K)
+print(f"Nu = {Nu:.2f}, h = {h:.0f} W/(m2 K)")
+
 rho = 7850                # kg/m3
 cp  = 470                 # J/(kg K)
 tau = rho*cp*(D/4)/h      # s, stored heat / heat taken away
@@ -30,4 +37,4 @@ plt.xlabel("Time (s)")
 plt.ylabel("Temperature (°C)")
 plt.legend()
 plt.tight_layout()
-plt.savefig("03_Result/Plots/cooling_time_steel.png", dpi=300)
+plt.savefig(f"03_Result/Plots/cooling_time_{case}.png", dpi=300)

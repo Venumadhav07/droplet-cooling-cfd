@@ -16,7 +16,7 @@ FoamFile
 
 dimensions      [0 2 -2 0 0 0 0];
 
-internalField   uniform 9.375e-6;
+internalField   uniform 9.375e-6;                      // k     = 1.5 · (U · I)²
 
 boundaryField
 {
