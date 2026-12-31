@@ -106,11 +106,11 @@ Cylinder D = 2 mm, 2D, k-omega SST, water 20 °C, surface 60 °C, turbulence int
 | 26 Dec | transientSimulationCoarse | 0.5 | 1000 | coarse | 3.75e-5 | 37.5 | - | 1.446 | 56.8 | 0.227 | - | - | - | - | - |
 | 26 Dec | transientSimulationV4 | 0.5 | 1000 | V4 | 3.75e-5 | 37.5 | 1.26 | 1.441 | 57.8 | 0.231 | - | - | - | - | - |
 | 26 Dec | transientSimulationV5 | 0.5 | 1000 | V5 | 3.75e-5 | 37.5 | 0.84 | 1.442 | 58.2 | 0.233 | - | - | - | - | - |
-| 27 Dec | **transientSimulationV4_T** | 0.5 | 1000 | V4 | 3.75e-5 | 37.5 | 1.26 | 1.441 | 57.8 | 0.231 | 43.98 | +17.6 % | 13,194 | 0.147 | **0.29 s** |
+| 27 Dec | **transientSimulationV4_T** | 0.5 | 1000 | V4 | 3.75e-5 | 37.5 | 1.26 | 1.441 | 57.8 | 0.231 | 43.98 | +17.7 % | 13,194 | 0.147 | **0.29 s** |
 | 27 Dec | transientSimulationV5_T | 0.5 | 1000 | V5 | 3.75e-5 | 37.5 | 0.84 | 1.442 | 58.2 | 0.233 | 43.36 | +15.9 % | 13,008 | 0.145 | 0.29 s |
 | 29 Dec | transientSimulationV4_T_U1 | 1.0 | 2000 | V4 | 1.5e-4 | 150 | 2.18 | 1.522 | 119.3 | 0.239 | 67.69 | +26.8 % | 20,304 | 0.23 | 0.19 s |
 | 29 Dec | **transientSimulationV5_T_U1** | 1.0 | 2000 | V5 | 1.5e-4 | 150 | 1.39 | 1.518 | 120.2 | 0.240 | 65.11 | +22.0 % | 19,533 | 0.22 | **0.20 s** |
-| 29 Dec | **transientSimulationV4_T_U025** | 0.25 | 500 | V4 | 9.375e-6 | 9.375 | 0.73 | 1.403 | 27.9 | 0.223 | 29.30 | +11.4 % | 8,790 | 0.098 | **0.44 s** |
+| 29 Dec | **transientSimulationV4_T_U025** | 0.25 | 500 | V4 | 9.375e-6 | 9.375 | 0.73 | 1.403 | 27.9 | 0.223 | 29.31 | +11.4 % | 8,790 | 0.098 | **0.44 s** |
 | 30 Dec | **transientSimulationV4_T_U01** | 0.1 | 200 | V4 | 1.5e-6 | 1.5 | - | 1.375 | 9.9 | 0.198 | 17.63 | +5.9 % | 5,288 | 0.059 | **0.73 s** |
 
 **Bold** = final value for this speed. "-" = not calculated or not checked. C-B = Churchill-Bernstein.
@@ -129,3 +129,18 @@ V5 was not run at 0.25 m/s.
 
 **Why the gap to Churchill-Bernstein gets smaller at low Re:** The gap is 5.9 / 11.4 / 17.7 / 22.0 % at Re 200 / 500 / 1000 / 2000. Probably this is because the real flow at Re 200 is almost two-dimensional. At higher Re, real vortices break up into 3D and get weaker. The 2D model cannot show this, so its vortices are too strong and Nu is too high.
 
+# 31 Dec 2026 (Nu over Re) 
+
+It is the relationship between Nusselt number and Reynolds number. As the Re increases the Nu increases. We have compared the simulation with respect to Churchill-Bernstein correlation. My simulation is 6 to 22 % above the Churchill-Bernstein correlation and the likely reason is that we have used the 2D model where the strong vortices will carry away too much heat. Hence the Nu will be high. 
+
+Reason  : 2D → strong vortices → too much heat → Nu too high. 
+
+Accuracy: textbooks give about ±20 % for the CB correlation. Re 200, 500 and 1000 are within this range, Re 2000 is slightly outside (+22 %).
+
+Limit: the 2D explanation is likely, but not proven. There is no 3D run, and CB may be a lower bound (check the paper, p. 304).
+
+Plot: 03_Result/Plots/NusseltStudy.png
+
+Sources:
+- Churchill, S. W., Bernstein, M. (1977), Journal of Heat Transfer 99(2), 300-306, DOI: 10.1115/1.3450685
+- Incropera et al., Fundamentals of Heat and Mass Transfer, 7th ed., Sec. 7.4 (page to be checked)
