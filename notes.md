@@ -36,7 +36,7 @@
 ## 27 Dec 2026 - Temperature and Nu
 - Water at the inlet 20 °C, cylinder surface 60 °C (fixed)
 - Nu = 43.98 (V4) and 43.36 (V5), only 1.4 % apart, so V4 is also fine enough for Nu
-- Churchill-Bernstein: 37.4, so V4 is 17.6 % and V5 15.9 % higher
+- Churchill-Bernstein: 37.4, so V4 is 17.7 % and V5 15.9 % higher
 - Probable reason: 2D model. Vortices cannot break up in z, stay too strong and bring more cool water to the back, so more heat leaves
 - The formula itself is only accurate to about 20 %
 
@@ -88,7 +88,7 @@ When the velocity increases, the thermal layer becomes thinner, so we need a fin
 
 | Speed | Re | Mesh | y+ max | Nu | vs C-B | Bi | 60 to 25 °C |
 |---|---|---|---|---|---|---|---|
-| 0.25 m/s | 500 | V4 | 0.73 | 29.30 | +11.4 % | 0.098 | 0.44 s |
+| 0.25 m/s | 500 | V4 | 0.73 | 29.31 | +11.4 % | 0.098 | 0.44 s |
 
 **Why V4 is enough:** At a lower speed 0.25 m/s the thermal layer is thicker, so the V4 mesh can resolve it (y+ max 0.73). At 0.5 m/s, V4 and V5 differed by only 1.4 %. Nu is 11.4 % above Churchill-Bernstein, which is within its uncertainty of about 20 %.
 
@@ -139,7 +139,7 @@ Accuracy: textbooks give about ±20 % for the CB correlation. Re 200, 500 and 10
 
 Limit: the 2D explanation is likely, but not proven. There is no 3D run, and CB may be a lower bound (check the paper, p. 304).
 
-Plot: 03_Result/Plots/NusseltStudy.png
+Plot: 03_Result/Plots/Nu_Re_Relation.png
 
 Sources:
 - Churchill, S. W., Bernstein, M. (1977), Journal of Heat Transfer 99(2), 300-306, DOI: 10.1115/1.3450685
